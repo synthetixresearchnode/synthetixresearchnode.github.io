@@ -35,7 +35,7 @@
 <section id="s1">
 <h2>1. En resumen</h2>
 <ul>
-  <li>El Juego no tiene cuentas de usuario ni inicio de sesión. No vendemos ni compartimos tus datos personales. Nuestro único servidor es un relé que usa el modo opcional «Batalla con un amigo» (consulta la sección 6); en el resto de modos el Juego no se conecta a ningún servidor nuestro.</li>
+  <li>El Juego no tiene cuentas de usuario ni inicio de sesión. No vendemos ni compartimos tus datos personales. Nuestro único servidor es un relé para el modo opcional «Jugar en línea» (consulta la sección 6); en el resto de modos el Juego no se conecta a ningún servidor nuestro.</li>
   <li>Tu progreso, tus ajustes y tus estadísticas se guardan solo en tu dispositivo.</li>
   <li>El Juego muestra anuncios mediante Google AdMob. Google recopila ciertos datos de tu dispositivo para mostrar anuncios (consulta la sección 3).</li>
   <li>La compra opcional «Sin anuncios» la procesa Google Play.</li>
@@ -70,15 +70,17 @@
 <p>«Sin anuncios» es una compra única que se vende a través de Google Play. Google gestiona íntegramente el pago; no recibimos tu nombre, los datos de tu tarjeta ni tu información de facturación. Google Play informa al Juego de si la compra se ha realizado, para que el Juego pueda desactivar los anuncios y restaurar la compra tras una reinstalación. El tratamiento de tus datos por parte de Google Play se rige por la Política de privacidad de Google.</p>
 </section>
 <section id="s6">
-<h2>6. Batalla con un amigo: servidor de relé</h2>
-<p>Si creas o te unes a un «Batalla con un amigo», tu dispositivo se conecta a nuestro servidor de relé, que funciona en Cloudflare Workers (Cloudflare, Inc. actúa como encargado del tratamiento). El relé solo transmite las jugadas de la partida entre los dos jugadores. En este modo:</p>
+<h2>6. Jugar en línea: servidor de relé</h2>
+<p>Cuando usas «Jugar en línea» («Buscar rival» o «Batalla con un amigo»), tu dispositivo se conecta a nuestro servidor de relé, que funciona en Cloudflare Workers (Cloudflare, Inc. actúa como encargado del tratamiento). El relé solo empareja a los jugadores y transmite las jugadas de la partida entre ellos. En este modo:</p>
 <ul>
-  <li>el servidor recibe tu dirección IP y la hora de conexión, como cualquier sitio web;</li>
-  <li>las jugadas se cifran en tu dispositivo con una clave derivada del código de invitación, por lo que el servidor no puede leerlas;</li>
+  <li>el servidor recibe tu dirección IP, la hora de conexión y la versión del Juego, como cualquier sitio web;</li>
+  <li>«Buscar rival»: el servidor empareja a dos jugadores que buscan partida al mismo tiempo con la misma versión del Juego; la cola de espera solo existe mientras la conexión está abierta y no se guarda nada después de desconectarte;</li>
+  <li>las jugadas se cifran en tu dispositivo y el servidor no puede leerlas: en «Buscar rival» los dos teléfonos acuerdan la clave entre sí sin que el servidor la conozca; en «Batalla con un amigo» la clave se deriva del código de invitación;</li>
   <li>una jugada se guarda en el servidor solo hasta que la recibe tu rival; una sala de combate se elimina automáticamente tras un día sin actividad;</li>
-  <li>no se envía al servidor ninguna cuenta, nombre, identificador de publicidad ni otra información personal, y no realizamos analíticas en él.</li>
+  <li>no se envía al servidor ninguna cuenta, nombre, identificador de publicidad ni otra información personal; no guardamos registros ni realizamos analíticas en él;</li>
+  <li>un enlace de invitación abre una página de este sitio (alojado en GitHub Pages) que ofrece abrir el Juego o instalarlo desde Google Play; la página no tiene contadores, cookies ni scripts de terceros, y el código del enlace no se nos envía.</li>
 </ul>
-<p>Cloudflare trata los datos de conexión conforme a la <a href="https://www.cloudflare.com/privacypolicy/">Política de privacidad de Cloudflare</a>. Si no usas «Batalla con un amigo», el Juego no se conecta al relé.</p>
+<p>Cloudflare trata los datos de conexión conforme a la <a href="https://www.cloudflare.com/privacypolicy/">Política de privacidad de Cloudflare</a>. Si no usas «Jugar en línea», el Juego no se conecta al relé.</p>
 </section>
 <section id="s7">
 <h2>7. Menores</h2>
@@ -86,7 +88,7 @@
 </section>
 <section id="s8">
 <h2>8. Conservación y eliminación</h2>
-<p>No tenemos datos personales tuyos, por lo que no hay nada que conservar ni eliminar por nuestra parte. Los datos de tu dispositivo se eliminan como se describe en la sección 2. Los datos recopilados por Google se conservan según las políticas de Google; puedes controlarlos con las opciones de la sección 4 y tu cuenta de Google. Las jugadas de un «Batalla con un amigo» se guardan en el relé solo hasta su entrega, y una sala se elimina tras un día sin actividad (sección 6).</p>
+<p>No tenemos datos personales tuyos, por lo que no hay nada que conservar ni eliminar por nuestra parte. Los datos de tu dispositivo se eliminan como se describe en la sección 2. Los datos recopilados por Google se conservan según las políticas de Google; puedes controlarlos con las opciones de la sección 4 y tu cuenta de Google. Las jugadas de «Jugar en línea» se guardan en el relé solo hasta su entrega, una sala se elimina tras un día sin actividad y la cola de búsqueda no guarda nada tras la desconexión (sección 6).</p>
 </section>
 <section id="s9">
 <h2>9. Tus derechos</h2>

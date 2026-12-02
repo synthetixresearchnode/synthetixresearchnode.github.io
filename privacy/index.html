@@ -35,7 +35,7 @@
 <section id="s1">
 <h2>1. In short</h2>
 <ul>
-  <li>The Game has no user accounts and no sign-in. We do not sell or share your personal data. The only server we run is a relay used for the optional “Battle a friend” mode (see section 6); in all other modes the Game does not connect to any server of ours.</li>
+  <li>The Game has no user accounts and no sign-in. We do not sell or share your personal data. The only server we run is a relay for the optional “Play online” mode (see section 6); in all other modes the Game does not connect to any server of ours.</li>
   <li>Your progress, settings and statistics are stored only on your device.</li>
   <li>The Game shows ads through Google AdMob. Google collects certain data from your device to deliver ads (see section 3).</li>
   <li>The optional “Remove Ads” purchase is processed by Google Play.</li>
@@ -70,15 +70,17 @@
 <p>“Remove Ads” is a one-time purchase sold through Google Play. Payment is handled entirely by Google; we do not receive your name, card details or billing information. Google Play tells the Game whether the purchase has been made, so that the Game can turn off ads and restore the purchase after reinstallation. Google Play’s processing of your data is governed by the Google Privacy Policy.</p>
 </section>
 <section id="s6">
-<h2>6. Battle a friend: relay server</h2>
-<p>When you create or join a battle in “Battle a friend”, your device connects to our relay server, which runs on Cloudflare Workers (Cloudflare, Inc. acts as our processor). The relay only passes the moves of the battle between the two players. In this mode:</p>
+<h2>6. Play online: relay server</h2>
+<p>When you use “Play online” (“Find an opponent” or “Battle a friend”), your device connects to our relay server, which runs on Cloudflare Workers (Cloudflare, Inc. acts as our processor). The relay only pairs players and passes the moves of the battle between them. In this mode:</p>
 <ul>
-  <li>the server receives your IP address and the time of connection, as any website does;</li>
-  <li>battle moves are encrypted on your device with a key derived from the invite code, so the server cannot read them;</li>
+  <li>the server receives your IP address, the time of connection and the version of the Game, as any website does;</li>
+  <li>“Find an opponent”: the server pairs two players who are searching at the same time with the same version of the Game; the waiting queue exists only while the connection is open, and nothing is kept after you disconnect;</li>
+  <li>battle moves are encrypted on your device and the server cannot read them: in “Find an opponent” the two phones agree on the key between themselves so that the server never learns it; in “Battle a friend” the key is derived from the invite code;</li>
   <li>a move is held on the server only until your opponent receives it; a battle room is deleted automatically after one day without activity;</li>
-  <li>no account, name, advertising identifier or other personal information is sent to the server, and we do not run any analytics on it.</li>
+  <li>no account, name, advertising identifier or other personal information is sent to the server; we keep no logs and run no analytics on it;</li>
+  <li>an invite link opens a page on this website (hosted on GitHub Pages) that offers to open the Game or install it from Google Play; the page has no counters, cookies or third-party scripts, and the code in the link is not sent to us.</li>
 </ul>
-<p>Cloudflare processes connection data under the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>. If you do not use “Battle a friend”, the Game does not connect to the relay.</p>
+<p>Cloudflare processes connection data under the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>. If you do not use “Play online”, the Game does not connect to the relay.</p>
 </section>
 <section id="s7">
 <h2>7. Children</h2>
@@ -86,7 +88,7 @@
 </section>
 <section id="s8">
 <h2>8. Retention and deletion</h2>
-<p>We hold no personal data about you, so there is nothing for us to retain or delete. Data on your device is deleted as described in section 2. Data collected by Google is retained under Google’s policies; you can control it with the options in section 4 and your Google Account. Moves of a “Battle a friend” are held on the relay only until they are delivered, and a room is deleted after one day without activity (section 6).</p>
+<p>We hold no personal data about you, so there is nothing for us to retain or delete. Data on your device is deleted as described in section 2. Data collected by Google is retained under Google’s policies; you can control it with the options in section 4 and your Google Account. “Play online” moves are held on the relay only until they are delivered, a room is deleted after one day without activity, and the search queue keeps nothing after you disconnect (section 6).</p>
 </section>
 <section id="s9">
 <h2>9. Your rights</h2>

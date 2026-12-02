@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.synthetixresearchnode.navalwarfare",
+      "sha256_cert_fingerprints": [
+        "6D:23:E7:BD:DE:C3:33:DB:8F:67:DD:D2:FA:41:9D:79:0F:13:B8:9B:C8:A0:46:D1:5E:35:25:AA:C9:97:C9:0B",
+        "9D:F9:AD:F8:EF:8A:70:83:AF:EF:9E:B7:31:22:E8:D9:EC:BC:D0:B5:4B:53:8F:FB:DF:E9:32:9C:F2:AE:A5:89"
+      ]
+    }
+  }
+]

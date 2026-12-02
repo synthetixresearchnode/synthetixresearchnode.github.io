@@ -35,7 +35,7 @@
 <section id="s1">
 <h2>1. En bref</h2>
 <ul>
-  <li>Le Jeu ne comporte ni compte utilisateur ni connexion. Nous ne vendons ni ne partageons vos données personnelles. Notre seul serveur est un relais utilisé par le mode facultatif « Combat contre un ami » (voir la section 6) ; dans tous les autres modes, le Jeu ne se connecte à aucun de nos serveurs.</li>
+  <li>Le Jeu ne comporte ni compte utilisateur ni connexion. Nous ne vendons ni ne partageons vos données personnelles. Notre seul serveur est un relais pour le mode facultatif « Jouer en ligne » (voir la section 6) ; dans tous les autres modes, le Jeu ne se connecte à aucun de nos serveurs.</li>
   <li>Votre progression, vos paramètres et vos statistiques sont stockés uniquement sur votre appareil.</li>
   <li>Le Jeu affiche des annonces via Google AdMob. Google collecte certaines données sur votre appareil pour diffuser ces annonces (voir la section 3).</li>
   <li>L’achat facultatif « Sans publicité » est traité par Google Play.</li>
@@ -70,15 +70,17 @@
 <p>« Sans publicité » est un achat unique proposé via Google Play. Le paiement est entièrement traité par Google ; nous ne recevons ni votre nom, ni les données de votre carte, ni vos informations de facturation. Google Play indique au Jeu si l’achat a été effectué, afin que le Jeu puisse désactiver les annonces et restaurer l’achat après une réinstallation. Le traitement de vos données par Google Play est régi par les Règles de confidentialité de Google.</p>
 </section>
 <section id="s6">
-<h2>6. Combat contre un ami : serveur relais</h2>
-<p>Si vous lancez ou rejoignez un « Combat contre un ami », votre appareil se connecte à notre serveur relais hébergé sur Cloudflare Workers (Cloudflare, Inc. agit en tant que sous-traitant). Le relais se contente de transmettre les coups de la partie entre les deux joueurs. Dans ce mode :</p>
+<h2>6. Jouer en ligne : serveur relais</h2>
+<p>Lorsque vous utilisez « Jouer en ligne » (« Trouver un adversaire » ou « Combat contre un ami »), votre appareil se connecte à notre serveur relais hébergé sur Cloudflare Workers (Cloudflare, Inc. agit en tant que sous-traitant). Le relais se contente d’apparier les joueurs et de transmettre les coups de la partie entre eux. Dans ce mode :</p>
 <ul>
-  <li>le serveur reçoit votre adresse IP et l’heure de connexion, comme tout site web ;</li>
-  <li>les coups sont chiffrés sur votre appareil avec une clé issue du code d’invitation : le serveur ne peut pas les lire ;</li>
+  <li>le serveur reçoit votre adresse IP, l’heure de connexion et la version du Jeu, comme tout site web ;</li>
+  <li>« Trouver un adversaire » : le serveur apparie deux joueurs qui cherchent une partie au même moment avec la même version du Jeu ; la file d’attente n’existe que tant que la connexion est ouverte, et rien n’est conservé après votre déconnexion ;</li>
+  <li>les coups sont chiffrés sur votre appareil et le serveur ne peut pas les lire : avec « Trouver un adversaire », les deux téléphones conviennent de la clé entre eux sans que le serveur la connaisse ; avec « Combat contre un ami », la clé est issue du code d’invitation ;</li>
   <li>un coup n’est conservé sur le serveur que jusqu’à sa réception par votre adversaire ; une salle de combat est supprimée automatiquement après un jour d’inactivité ;</li>
-  <li>aucun compte, nom, identifiant publicitaire ni autre information personnelle n’est envoyé au serveur, et nous n’y effectuons aucune analyse statistique.</li>
+  <li>aucun compte, nom, identifiant publicitaire ni autre information personnelle n’est envoyé au serveur ; nous n’y tenons aucun journal et n’y effectuons aucune analyse statistique ;</li>
+  <li>un lien d’invitation ouvre une page de ce site (hébergé sur GitHub Pages) qui propose d’ouvrir le Jeu ou de l’installer depuis Google Play ; la page ne contient ni compteur, ni cookie, ni script tiers, et le code du lien ne nous est pas transmis.</li>
 </ul>
-<p>Cloudflare traite les données de connexion conformément à sa <a href="https://www.cloudflare.com/privacypolicy/">Politique de confidentialité de Cloudflare</a>. Si vous n’utilisez pas « Combat contre un ami », le Jeu ne se connecte pas au relais.</p>
+<p>Cloudflare traite les données de connexion conformément à sa <a href="https://www.cloudflare.com/privacypolicy/">Politique de confidentialité de Cloudflare</a>. Si vous n’utilisez pas « Jouer en ligne », le Jeu ne se connecte pas au relais.</p>
 </section>
 <section id="s7">
 <h2>7. Enfants</h2>
@@ -86,7 +88,7 @@
 </section>
 <section id="s8">
 <h2>8. Conservation et suppression</h2>
-<p>Nous ne détenons aucune donnée personnelle vous concernant ; nous n’avons donc rien à conserver ni à supprimer. Les données présentes sur votre appareil sont supprimées comme indiqué à la section 2. Les données collectées par Google sont conservées selon les règles de Google ; vous pouvez les contrôler grâce aux options de la section 4 et à votre compte Google. Les coups d’un « Combat contre un ami » ne sont conservés sur le relais que jusqu’à leur remise, et une salle est supprimée après un jour d’inactivité (section 6).</p>
+<p>Nous ne détenons aucune donnée personnelle vous concernant ; nous n’avons donc rien à conserver ni à supprimer. Les données présentes sur votre appareil sont supprimées comme indiqué à la section 2. Les données collectées par Google sont conservées selon les règles de Google ; vous pouvez les contrôler grâce aux options de la section 4 et à votre compte Google. Les coups de « Jouer en ligne » ne sont conservés sur le relais que jusqu’à leur remise, une salle est supprimée après un jour d’inactivité, et la file de recherche ne conserve rien après la déconnexion (section 6).</p>
 </section>
 <section id="s9">
 <h2>9. Vos droits</h2>

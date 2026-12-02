@@ -35,7 +35,7 @@
 <section id="s1">
 <h2>1. Resumo</h2>
 <ul>
-  <li>O Jogo não tem contas de usuário nem login. Não vendemos nem compartilhamos seus dados pessoais. Nosso único servidor é um retransmissor usado pelo modo opcional “Batalha com um amigo” (veja a seção 6); nos demais modos, o Jogo não se conecta a nenhum servidor nosso.</li>
+  <li>O Jogo não tem contas de usuário nem login. Não vendemos nem compartilhamos seus dados pessoais. Nosso único servidor é um retransmissor para o modo opcional “Jogar online” (veja a seção 6); nos demais modos, o Jogo não se conecta a nenhum servidor nosso.</li>
   <li>Seu progresso, suas configurações e suas estatísticas ficam armazenados apenas no seu dispositivo.</li>
   <li>O Jogo exibe anúncios pelo Google AdMob. O Google coleta alguns dados do seu dispositivo para exibir anúncios (veja a seção 3).</li>
   <li>A compra opcional “Sem anúncios” é processada pelo Google Play.</li>
@@ -70,15 +70,17 @@
 <p>“Sem anúncios” é uma compra única vendida pelo Google Play. O pagamento é processado integralmente pelo Google; não recebemos seu nome, os dados do seu cartão nem suas informações de cobrança. O Google Play informa ao Jogo se a compra foi feita, para que o Jogo possa desativar os anúncios e restaurar a compra após uma reinstalação. O tratamento dos seus dados pelo Google Play é regido pela Política de Privacidade do Google.</p>
 </section>
 <section id="s6">
-<h2>6. Batalha com um amigo: servidor retransmissor</h2>
-<p>Se você criar ou entrar em uma “Batalha com um amigo”, seu dispositivo se conecta ao nosso servidor retransmissor, que roda no Cloudflare Workers (a Cloudflare, Inc. atua como operadora de dados). O retransmissor apenas repassa as jogadas da partida entre os dois jogadores. Nesse modo:</p>
+<h2>6. Jogar online: servidor retransmissor</h2>
+<p>Quando você usa “Jogar online” (“Encontrar adversário” ou “Batalha com um amigo”), seu dispositivo se conecta ao nosso servidor retransmissor, que roda no Cloudflare Workers (a Cloudflare, Inc. atua como operadora de dados). O retransmissor apenas forma os pares de jogadores e repassa as jogadas da partida entre eles. Nesse modo:</p>
 <ul>
-  <li>o servidor recebe seu endereço IP e o horário da conexão, como qualquer site;</li>
-  <li>as jogadas são criptografadas no seu dispositivo com uma chave derivada do código de convite, então o servidor não consegue lê-las;</li>
+  <li>o servidor recebe seu endereço IP, o horário da conexão e a versão do Jogo, como qualquer site;</li>
+  <li>“Encontrar adversário”: o servidor junta dois jogadores que procuram partida ao mesmo tempo com a mesma versão do Jogo; a fila de espera só existe enquanto a conexão está aberta, e nada é guardado depois que você se desconecta;</li>
+  <li>as jogadas são criptografadas no seu dispositivo e o servidor não consegue lê-las: em “Encontrar adversário” os dois celulares combinam a chave entre si sem que o servidor a conheça; na “Batalha com um amigo” a chave vem do código de convite;</li>
   <li>uma jogada fica no servidor apenas até ser recebida pelo adversário; uma sala de batalha é excluída automaticamente após um dia sem atividade;</li>
-  <li>nenhuma conta, nome, identificador de publicidade ou outra informação pessoal é enviada ao servidor, e não fazemos análises nele.</li>
+  <li>nenhuma conta, nome, identificador de publicidade ou outra informação pessoal é enviada ao servidor; não mantemos registros nem fazemos análises nele;</li>
+  <li>um link de convite abre uma página deste site (hospedado no GitHub Pages) que oferece abrir o Jogo ou instalá-lo pelo Google Play; a página não tem contadores, cookies nem scripts de terceiros, e o código do link não é enviado a nós.</li>
 </ul>
-<p>A Cloudflare trata os dados de conexão conforme a <a href="https://www.cloudflare.com/privacypolicy/">Política de Privacidade da Cloudflare</a>. Se você não usar a “Batalha com um amigo”, o Jogo não se conecta ao retransmissor.</p>
+<p>A Cloudflare trata os dados de conexão conforme a <a href="https://www.cloudflare.com/privacypolicy/">Política de Privacidade da Cloudflare</a>. Se você não usar “Jogar online”, o Jogo não se conecta ao retransmissor.</p>
 </section>
 <section id="s7">
 <h2>7. Crianças</h2>
@@ -86,7 +88,7 @@
 </section>
 <section id="s8">
 <h2>8. Retenção e exclusão</h2>
-<p>Não mantemos dados pessoais sobre você, então não há nada para guardarmos ou excluirmos. Os dados do seu dispositivo são apagados conforme descrito na seção 2. Os dados coletados pelo Google são mantidos de acordo com as políticas do Google; você pode controlá-los com as opções da seção 4 e sua Conta do Google. As jogadas de uma “Batalha com um amigo” ficam no retransmissor apenas até a entrega, e uma sala é excluída após um dia sem atividade (seção 6).</p>
+<p>Não mantemos dados pessoais sobre você, então não há nada para guardarmos ou excluirmos. Os dados do seu dispositivo são apagados conforme descrito na seção 2. Os dados coletados pelo Google são mantidos de acordo com as políticas do Google; você pode controlá-los com as opções da seção 4 e sua Conta do Google. As jogadas de “Jogar online” ficam no retransmissor apenas até a entrega, uma sala é excluída após um dia sem atividade e a fila de busca não guarda nada após a desconexão (seção 6).</p>
 </section>
 <section id="s9">
 <h2>9. Seus direitos</h2>
