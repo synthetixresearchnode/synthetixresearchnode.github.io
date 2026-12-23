@@ -1,0 +1,85 @@
+:root {
+  --ink: #141a22;
+  --muted: #55606e;
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --rule: #dde3ea;
+  --bar: #111214;
+  --bar-fg: #f1f3f6;
+  --accent: #0b5cad;
+  --btn: #0b5cad;
+  --btn-hover: #094a8c;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+/* top bar: SRN logo as is + short name */
+.top { background: var(--bar); color: var(--bar-fg); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 14px; color: var(--bar-fg); text-decoration: none; min-width: 0; }
+.brand img { width: 52px; height: 52px; flex: none; }
+.brand .srn { font-size: 1.9rem; font-weight: 800; letter-spacing: .14em; line-height: 1; }
+.brand .full { font-size: .9rem; color: #b9c0ca; line-height: 1.25; border-left: 1px solid #3a3f47; padding-left: 14px; }
+.lang { color: var(--bar-fg); font-size: .95rem; white-space: nowrap; text-decoration: none; border: 1px solid #3a3f47; border-radius: 6px; padding: 4px 10px; }
+.lang:hover { border-color: #6b7380; }
+
+/* product hero */
+.hero { padding-top: 48px; padding-bottom: 28px; }
+.hero .head { display: flex; align-items: center; gap: 20px; }
+.hero .icon { width: 96px; height: 96px; flex: none; }
+.hero h1 { font-size: 2.6rem; line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+.hero .by { margin: 4px 0 0; color: var(--muted); font-size: 1rem; }
+.hero .tagline { font-size: 1.45rem; line-height: 1.3; font-weight: 600; margin: 26px 0 8px; max-width: 30em; }
+.hero .lead { font-size: 1.1rem; color: #2b3440; margin: 0 0 24px; max-width: 40em; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+.store {
+  display: inline-block; background: var(--btn); color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 1.08rem; padding: 14px 26px; border-radius: 8px;
+}
+.store:hover, .store:focus-visible { background: var(--btn-hover); }
+.cta .note { color: var(--muted); font-size: .95rem; }
+.shot-main { margin: 32px 0 0; }
+.shot-main img, .gallery img { border-radius: 10px; border: 1px solid var(--rule); box-shadow: 0 10px 30px rgba(20, 26, 34, .10); background: #fff; }
+
+/* text sections */
+section { padding: 26px 0; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 0 0 12px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+.cols p { margin: 0 0 12px; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 22px 24px; }
+.card p { margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.gallery figure { margin: 0; }
+.gallery figcaption { font-size: .92rem; color: var(--muted); margin-top: 8px; }
+.reviewed { color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 0; margin: 0; list-style: none; }
+
+.bottom { border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; margin-top: 24px; }
+.bottom .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding-top: 16px; padding-bottom: 24px; }
+.bottom a { color: var(--muted); }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .brand img { width: 42px; height: 42px; }
+  .brand .srn { font-size: 1.6rem; }
+  .brand .full { font-size: .78rem; padding-left: 10px; }
+  .hero { padding-top: 32px; }
+  .hero .icon { width: 72px; height: 72px; }
+  .hero h1 { font-size: 2.1rem; }
+  .hero .tagline { font-size: 1.25rem; }
+  .store { display: block; text-align: center; width: 100%; }
+  .cols, .gallery { grid-template-columns: 1fr; }
+}
+@media (max-width: 359px) {
+  .brand .full { display: none; }
+}
