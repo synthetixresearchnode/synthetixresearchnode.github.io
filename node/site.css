@@ -141,7 +141,9 @@ h3 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
   .band h1 { font-size: 1.75rem; letter-spacing: .1em; }
   .band p { font-size: 1.02rem; }
   .cols, .grid2, .gallery, .gallery.four { grid-template-columns: 1fr; }
+  .phero { padding-top: 32px; }
   .phero .icon { width: 72px; height: 72px; }
+  .mail { font-size: 1.02rem; word-break: normal; overflow-wrap: anywhere; }
   .phero h1 { font-size: 2rem; }
   .phero .tagline { font-size: 1.2rem; }
   .card, .product .body { padding: 20px; }
