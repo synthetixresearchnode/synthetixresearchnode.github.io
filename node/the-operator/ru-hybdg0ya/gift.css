@@ -3,7 +3,9 @@
    With two, add class "two" to .split: the editions stand side by side (first on the left), stacked on a phone.
    Logical properties (inline-start and so on) keep a dir="rtl" edition mirrored by itself. */
 .split { padding: 44px 0 12px; }
-.edition { min-width: 0; padding: 0; }
+.edition { min-width: 0; padding: 0; scroll-margin-top: 84px; }
+/* language jump links in the header: only where the editions are stacked */
+.jump { display: none; gap: 8px; }
 .gift { display: grid; grid-template-columns: 320px 1fr; gap: 44px; align-items: start; }
 .gift .cover img { width: 320px; height: auto; border-radius: 3px; box-shadow: 0 18px 50px rgba(0, 0, 0, .6); }
 .gift .label { display: inline-block; margin: 0 0 16px; padding: 5px 11px; border: 1px solid rgba(159, 208, 245, .45); border-radius: 2px; color: var(--sky); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
@@ -39,6 +41,7 @@
 .split.two .formats li { padding: 16px 18px; }
 
 @media (max-width: 860px) {
+  .jump { display: flex; }
   .split { padding-top: 28px; }
   .split.two { grid-template-columns: 1fr; gap: 56px 0; }
   .split.two .edition + .edition::before { top: -28px; bottom: auto; left: 0; right: 0; width: auto; height: 1px; }
