@@ -2,121 +2,68 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>E-BookTool · SRN — Synthetix Research Node™</title>
-<meta name="description" content="E-BookTool: your manuscript as a store-ready ebook and print-ready PDF, checked before you upload. Free version for books up to about 30 pages.">
-<link rel="canonical" href="https://synthetixresearchnode.github.io/node/">
-<link rel="alternate" hreflang="en" href="https://synthetixresearchnode.github.io/node/">
-<link rel="alternate" hreflang="ru" href="https://synthetixresearchnode.github.io/node/ru.html">
-<link rel="alternate" hreflang="x-default" href="https://synthetixresearchnode.github.io/node/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="SRN — Synthetix Research Node™">
-<meta property="og:title" content="E-BookTool · SRN — Synthetix Research Node™">
-<meta property="og:description" content="Your manuscript as a store-ready ebook and print-ready PDF, checked before you upload.">
-<meta property="og:url" content="https://synthetixresearchnode.github.io/node/">
-<meta property="og:image" content="https://synthetixresearchnode.github.io/node/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SRN logo and the words Synthetix Research Node, We Are The Future">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ru_RU">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#111214">
-<link rel="stylesheet" href="node.css">
-<link rel="icon" type="image/png" href="../favicon.png">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f1217">
+<meta name="color-scheme" content="dark">
+<title>Synthetix Research Node — We Are The Future</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #0f1217;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* ЗАФИКСИРОВАНО: cover + привязка к низу. Экран заполнен целиком;
+       при экране шире 16:9 срезается верх (небо), надпись и логотип внизу остаются. */
+    object-fit: cover;
+    object-position: 50% 100%;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+  /* Экраны уже ~1.56:1 (4:3, 5:4, портрет телефона): cover начал бы резать надпись по бокам
+     (текст занимает 8–92% ширины). Здесь картинка целиком у нижнего края,
+     а свободный верх заполнен размытой копией того же баннера — без чёрных полос. */
+  @media (max-aspect-ratio: 39/25) {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -60px;
+      background: url("./banner.jpg") 50% 0 / cover no-repeat;
+      filter: blur(28px) brightness(0.75);
+      pointer-events: none;
+    }
+    /* Ширина 112%: боковые края (без текста) уходят за экран, надпись крупнее и занимает ~94% ширины */
+    img {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      width: 112vw;
+      height: auto;
+      transform: translateX(-50%);
+      object-fit: fill;
+    }
+  }
+</style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="SRN, Synthetix Research Node™">
-      <img src="../assets/logo.png" alt="SRN logo" width="52" height="52">
-      <span class="srn">SRN</span>
-      <span class="full">Synthetix Research Node™</span>
-    </a>
-    <a class="lang" href="ru.html" lang="ru" hreflang="ru">Русский</a>
-  </div>
-</header>
-
-<main>
-  <div class="wrap hero">
-    <div class="head">
-      <img class="icon" src="img/e-booktool-256.png" alt="" width="96" height="96">
-      <div>
-        <h1>E-BookTool</h1>
-        <p class="by">by Synthetix Research Node™ · for Windows</p>
-      </div>
-    </div>
-    <p class="tagline">Your manuscript as a store-ready ebook and print-ready PDF</p>
-    <p class="lead">Write in Word. Get a store-ready ebook and a print-ready paperback interior, checked before you upload them.</p>
-    <div class="cta">
-      <a class="store" href="https://apps.microsoft.com/detail/9NB2VSG793BF" rel="noopener">Get it from Microsoft Store</a>
-      <span class="note">Free download · Windows 10 or later</span>
-    </div>
-    <figure class="shot-main">
-      <a href="img/en-3-preview.png"><img src="img/en-3-preview.webp" srcset="img/en-3-preview-800.webp 800w, img/en-3-preview.webp 1600w" sizes="(max-width: 1040px) 100vw, 1000px" width="1600" height="900" alt="E-BookTool window: a manuscript opened and its built book shown page by page in the preview" fetchpriority="high"></a>
-    </figure>
-  </div>
-
-  <div class="wrap">
-    <section>
-      <h2>What it does</h2>
-      <div class="cols">
-        <p>E-BookTool turns a DOCX, PDF or TXT manuscript into EPUB, Kindle AZW3, FB2, DOCX, PDF or TXT, plus a print-ready interior PDF for KDP Paperback with trim size, gutter, bleed and embedded fonts. Footnotes, images, poems and tables come through intact. It also opens finished ebooks without copy protection (EPUB, FB2, MOBI, AZW3), repairs them and converts them to another format. Then it checks the book the way the stores will: EPUBCheck, a text comparison with your manuscript, page previews, and checks for Amazon KDP, Apple Books, Google Play Books and Kobo. What it can fix, it fixes by itself.</p>
-        <p>Also inside: a cover generator (from your title or your own photo, cropped automatically), font sets and layout themes, a table of contents editor, collections and volumes, batch conversion of a whole folder, vertical text and furigana for Japanese, books in 20 languages and an interface in 8.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Screenshots</h2>
-      <ul class="gallery">
-        <li><figure>
-          <a href="img/en-7-cover-generator.png"><img src="img/en-7-cover-generator-800.webp" width="800" height="450" loading="lazy" alt="Cover generator with several cover designs"></a>
-          <figcaption>Cover generator</figcaption>
-        </figure></li>
-        <li><figure>
-          <a href="img/en-2-report.png"><img src="img/en-2-report-800.webp" width="800" height="450" loading="lazy" alt="Checks report: the checks passed"></a>
-          <figcaption>Checks report</figcaption>
-        </figure></li>
-        <li><figure>
-          <a href="img/en-8-print.png"><img src="img/en-8-print-800.webp" width="800" height="450" loading="lazy" alt="Settings for a print-ready paperback interior: trim size and bleed"></a>
-          <figcaption>Print-ready paperback interior</figcaption>
-        </figure></li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Free and Pro</h2>
-      <div class="card">
-        <p>Free version (Lite): every format and every check for books up to about 30 pages. Lite books carry a small grey "Made with E-BookTool Lite" line in the text and a Lite page at the end. A longer book is converted up to a chapter boundary, and batch mode makes 3 books per run. E-BookTool Pro, $9.99 once, no subscription: books of any length with no marks, all cover designs, unlimited batch conversion, and a free AI assistant that writes your blurb and KDP keywords. One key works on 3 of your PCs, offline too.</p>
-        <p>Windows 10 or later. Kindle AZW3 output and opening MOBI or AZW3 need the free Calibre.</p>
-        <p class="reviewed">E-BookTool is published in Microsoft Store and passed Microsoft's review.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Support and legal</h2>
-      <ul class="links">
-        <li><a href="https://claude.ai/artifact/PUtSD4uZs2ftayUo6nqwfs" rel="noopener">Support</a></li>
-        <li><a href="https://claude.ai/artifact/PUtSD4uZs2ftayUo6nqwfs#privacy" rel="noopener">Privacy policy</a></li>
-        <li><a href="https://claude.ai/artifact/PUtSD4uZs2ftayUo6nqwfs#eula" rel="noopener">License terms</a></li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Contact</h2>
-      <p><a href="mailto:SynthetixResearchNode@gmail.com">SynthetixResearchNode@gmail.com</a></p>
-    </section>
-  </div>
-</main>
-
-<footer class="bottom">
-  <div class="wrap">
-    <span>© 2026 SRN · Synthetix Research Node™</span>
-    <span><a href="intro/">Intro</a> · <a href="ru.html" lang="ru" hreflang="ru">Русский</a></span>
-  </div>
-</footer>
+<img src="./banner.jpg" alt="Synthetix Research Node — We Are The Future" draggable="false" decoding="async" fetchpriority="high">
 </body>
 </html>
