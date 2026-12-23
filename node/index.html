@@ -61,9 +61,57 @@
       object-fit: fill;
     }
   }
+
+  /* Кнопки сайта поверх титула. Сам титул выше не изменён. */
+  .srn-nav {
+    position: fixed; z-index: 2; top: 0; left: 0; right: 0;
+    display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px;
+    padding: max(16px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 44px max(22px, env(safe-area-inset-left));
+    background: linear-gradient(180deg, rgba(8, 10, 14, .62) 0%, rgba(8, 10, 14, .28) 55%, rgba(8, 10, 14, 0) 100%);
+    animation: srn-in .7s ease-out .25s both;
+    -webkit-user-select: none; user-select: none;
+  }
+  @keyframes srn-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .srn-nav { animation: none; } }
+  .srn-nav .br { display: none; }
+  .hx {
+    --cut: 12px;
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 42px; padding: 0 calc(var(--cut) + 16px);
+    color: #fff; text-decoration: none; white-space: nowrap; isolation: isolate;
+    font: 700 13px/1 "Segoe UI", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    letter-spacing: .22em; text-transform: uppercase;
+    -webkit-touch-callout: default; transition: color .2s ease, transform .2s ease;
+  }
+  .hx::before, .hx::after {
+    content: ""; position: absolute; z-index: -1;
+    clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%);
+    transition: background-color .2s ease;
+  }
+  .hx::before { inset: 0; background: rgba(255, 255, 255, .85); }
+  .hx::after { inset: 1.5px; background: rgba(12, 15, 20, .72); }
+  .hx:hover, .hx:focus-visible { color: #0f1217; outline: none; }
+  .hx:hover::after, .hx:focus-visible::after { background: #fff; }
+  .hx:active { transform: translateY(1px); }
+  .hx.solid { color: #0f1217; }
+  .hx.solid::after { background: #fff; }
+  .hx.solid:hover::after, .hx.solid:focus-visible::after { background: #9fd0f5; }
+  @media (max-width: 760px) {
+    .srn-nav { justify-content: center; gap: 8px 6px; padding-left: 10px; padding-right: 10px; padding-bottom: 36px; }
+    .srn-nav .br { display: block; flex-basis: 100%; height: 0; }
+    .hx { --cut: 9px; min-height: 36px; padding: 0 calc(var(--cut) + 9px); font-size: 11px; letter-spacing: .14em; }
+  }
 </style>
 </head>
 <body>
 <img src="./banner.jpg" alt="Synthetix Research Node — We Are The Future" draggable="false" decoding="async" fetchpriority="high">
+<nav class="srn-nav" aria-label="Site menu">
+  <a class="hx" href="products/">Products</a>
+  <a class="hx" href="about/">About</a>
+  <a class="hx" href="support/">Support</a>
+  <span class="br"></span>
+  <a class="hx" href="ru/" lang="ru" hreflang="ru" title="Русский">RU</a>
+  <a class="hx solid" href="https://7954683619195a.gumroad.com/coffee" rel="noopener">Fund the future</a>
+</nav>
 </body>
 </html>

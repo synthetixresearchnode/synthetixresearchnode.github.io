@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f1217">
+<meta name="color-scheme" content="dark">
+<title>Synthetix Research Node — We Are The Future</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #0f1217;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* ЗАФИКСИРОВАНО: cover + привязка к низу. Экран заполнен целиком;
+       при экране шире 16:9 срезается верх (небо), надпись и логотип внизу остаются. */
+    object-fit: cover;
+    object-position: 50% 100%;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+  /* Экраны уже ~1.56:1 (4:3, 5:4, портрет телефона): cover начал бы резать надпись по бокам
+     (текст занимает 8–92% ширины). Здесь картинка целиком у нижнего края,
+     а свободный верх заполнен размытой копией того же баннера — без чёрных полос. */
+  @media (max-aspect-ratio: 39/25) {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -60px;
+      background: url("../banner.jpg") 50% 0 / cover no-repeat;
+      filter: blur(28px) brightness(0.75);
+      pointer-events: none;
+    }
+    /* Ширина 112%: боковые края (без текста) уходят за экран, надпись крупнее и занимает ~94% ширины */
+    img {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      width: 112vw;
+      height: auto;
+      transform: translateX(-50%);
+      object-fit: fill;
+    }
+  }
+
+  /* Кнопки сайта поверх титула. Сам титул выше не изменён. */
+  .srn-nav {
+    position: fixed; z-index: 2; top: 0; left: 0; right: 0;
+    display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px;
+    padding: max(16px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 44px max(22px, env(safe-area-inset-left));
+    background: linear-gradient(180deg, rgba(8, 10, 14, .62) 0%, rgba(8, 10, 14, .28) 55%, rgba(8, 10, 14, 0) 100%);
+    animation: srn-in .7s ease-out .25s both;
+    -webkit-user-select: none; user-select: none;
+  }
+  @keyframes srn-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .srn-nav { animation: none; } }
+  .srn-nav .br { display: none; }
+  .hx {
+    --cut: 12px;
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 42px; padding: 0 calc(var(--cut) + 16px);
+    color: #fff; text-decoration: none; white-space: nowrap; isolation: isolate;
+    font: 700 13px/1 "Segoe UI", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    letter-spacing: .22em; text-transform: uppercase;
+    -webkit-touch-callout: default; transition: color .2s ease, transform .2s ease;
+  }
+  .hx::before, .hx::after {
+    content: ""; position: absolute; z-index: -1;
+    clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%);
+    transition: background-color .2s ease;
+  }
+  .hx::before { inset: 0; background: rgba(255, 255, 255, .85); }
+  .hx::after { inset: 1.5px; background: rgba(12, 15, 20, .72); }
+  .hx:hover, .hx:focus-visible { color: #0f1217; outline: none; }
+  .hx:hover::after, .hx:focus-visible::after { background: #fff; }
+  .hx:active { transform: translateY(1px); }
+  .hx.solid { color: #0f1217; }
+  .hx.solid::after { background: #fff; }
+  .hx.solid:hover::after, .hx.solid:focus-visible::after { background: #9fd0f5; }
+  @media (max-width: 760px) {
+    .srn-nav { justify-content: center; gap: 8px 6px; padding-left: 10px; padding-right: 10px; padding-bottom: 36px; }
+    .srn-nav .br { display: block; flex-basis: 100%; height: 0; }
+    .hx { --cut: 9px; min-height: 36px; padding: 0 calc(var(--cut) + 9px); font-size: 11px; letter-spacing: .14em; }
+  }
+</style>
+</head>
+<body>
+<img src="../banner.jpg" alt="Synthetix Research Node — We Are The Future" draggable="false" decoding="async" fetchpriority="high">
+<nav class="srn-nav" aria-label="Меню сайта">
+  <a class="hx" href="../products/ru.html">Продукты</a>
+  <a class="hx" href="../about/ru.html">О проекте</a>
+  <a class="hx" href="../support/ru.html">Поддержка</a>
+  <span class="br"></span>
+  <a class="hx" href="../" lang="en" hreflang="en" title="English">EN</a>
+  <a class="hx solid" href="https://7954683619195a.gumroad.com/coffee" rel="noopener">Вложитесь в будущее</a>
+</nav>
+</body>
+</html>
