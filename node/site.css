@@ -116,6 +116,16 @@ h3 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
 /* contact block */
 .mail { font-size: 1.3rem; font-weight: 600; word-break: break-word; }
 
+/* about: manifest */
+.band p.sub { font-size: 1.6rem; font-weight: 300; letter-spacing: .02em; color: #fff; }
+.manifest { padding: 56px 0 24px; max-width: 860px; }
+.vis { margin: 0 0 44px; font-size: 1.42rem; line-height: 1.6; color: #e3e9f0; font-weight: 300; }
+.vis.big { font-size: 1.75rem; line-height: 1.4; font-weight: 400; color: #fff; }
+.vis.strong { font-weight: 800; letter-spacing: .02em; }
+.vis-cube { display: grid; grid-template-columns: 176px 1fr; gap: 36px; align-items: center; margin: 8px 0 44px; }
+.vis-cube img { width: 176px; height: 176px; opacity: .92; filter: drop-shadow(0 0 24px rgba(159, 208, 245, .25)); }
+.vis-cube .vis { margin: 0; }
+
 /* footer */
 .bottom { margin-top: 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
 .bottom .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-top: 18px; padding-bottom: 28px; }
@@ -143,6 +153,12 @@ h3 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
   .cols, .grid2, .gallery, .gallery.four { grid-template-columns: 1fr; }
   .phero { padding-top: 32px; }
   .phero .icon { width: 72px; height: 72px; }
+  .manifest { padding-top: 36px; }
+  .band p.sub { font-size: 1.3rem; }
+  .vis { font-size: 1.18rem; margin-bottom: 32px; }
+  .vis.big { font-size: 1.4rem; }
+  .vis-cube { grid-template-columns: 1fr; gap: 20px; justify-items: center; text-align: left; }
+  .vis-cube img { width: 120px; height: 120px; }
   .mail { font-size: 1.02rem; word-break: normal; overflow-wrap: anywhere; }
   .phero h1 { font-size: 2rem; }
   .phero .tagline { font-size: 1.2rem; }
