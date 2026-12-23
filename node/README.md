@@ -9,6 +9,7 @@ The pages under `/node/` share one stylesheet, `node/site.css`. It adapts to eve
 3. Change the picture, the name, the `meta` line (platforms · store · price), the `tag` line (one sentence), the description and the two buttons.
    - `hx solid` is the main button (white), `hx` is the second one (dark).
    - Links to other sites get `rel="noopener"`.
+4. A book: copy the `<article class="product book">` block instead. It shows a cover in place of an icon and a list of editions across the card.
 
 ## Add a product page
 
@@ -23,6 +24,7 @@ Building blocks you can reuse: `phero` (icon, name, tagline), `section` with `h2
 | What | File | Size |
 |---|---|---|
 | Product icon (card and page) | PNG or WebP, square | 256 × 256 px, under 150 KB |
+| Book cover (card) | WebP | 240 px wide, plus a 480 px wide copy for `srcset` |
 | Main screenshot | WebP | 1600 px wide, plus an 800 px wide copy named `…-800.webp` |
 | Gallery screenshots | WebP | 800 px wide |
 
