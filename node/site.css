@@ -166,6 +166,13 @@ h3 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
 .bottom a:hover { color: #fff; }
 .bottom nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
+/* buttons that are <button> elements look like the links */
+button.hx { border: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+
+/* long editions list: site.js shows the first rows and a "Show all N" button; without the script the whole list shows */
+.editions ul.folded li.extra { display: none; }
+.editions .show-all { margin-top: 16px; }
+
 /* compact menu for phones: hidden on wide screens */
 .mbar { display: none; }
 .m-menu > summary { list-style: none; cursor: pointer; }

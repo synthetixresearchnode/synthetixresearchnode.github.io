@@ -10,6 +10,8 @@ The pages under `/node/` share one stylesheet, `node/site.css`. It adapts to eve
    - `hx solid` is the main button (white), `hx` is the second one (dark).
    - Links to other sites get `rel="noopener"`.
 4. A book: copy the `<article class="product book">` block instead. It shows a cover in place of an icon and a list of editions across the card.
+   - Editions list (`.editions ul`): just add, remove or edit `<li>` rows. `site.js` shows the first five rows and a "Show all N" button for the rest; N is counted from the rows. A row with a store link (`<a href="…">`) counts as on sale: it moves to the top and always stays visible. Without the script the whole list shows.
+   - A page that uses an editions list needs `<script src="../site.js" defer></script>` and `script-src 'self'` in its `Content-Security-Policy` line, as in `node/products/index.html`.
 
 ## Add a product page
 
