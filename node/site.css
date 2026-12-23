@@ -101,6 +101,7 @@ h3 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
 /* book card: a cover instead of an app icon, and the list of editions across the card */
 .product.book { scroll-margin-top: 76px; }
 .product.book .pic img { width: 230px; height: auto; border-radius: 3px; }
+.product .body p.hook { margin: 20px 0 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--sky); color: #fff; font-size: 1.22rem; line-height: 1.35; font-weight: 700; }
 .editions { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: 22px 28px 26px; }
 .editions h4 { margin: 0 0 8px; font-size: .8rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #fff; }
 .editions p { margin: 0 0 10px; max-width: 62em; color: var(--muted); font-size: .95rem; }
