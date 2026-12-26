@@ -40,7 +40,7 @@ Building blocks you can reuse: `phero` (icon, name, tagline), `section` with `h2
 - Do not change: `node/index.html` and `node/la/` (title pages), `node/banner.jpg`, `node/la/banner.jpg`, `node/img/title-*`, `node/img/banner-*`.
 - Outside `node/` do not change anything: the site root, `privacy/`, `terms/`, `join/`, `.well-known/` and `app-ads.txt` belong to another product.
 - Add to `node/site.css` only if a block above really does not fit, and check the change on a phone (360 px wide) and a computer.
-- Pages load nothing from other sites: no external scripts, fonts or styles. The `Content-Security-Policy` line in each page blocks them.
+- Pages load nothing from other sites: no external scripts, fonts or styles. The `Content-Security-Policy` line in each page blocks them. The one exception is the visit counter (Cloudflare Web Analytics, no cookies, invisible): the `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" …>` line before `</body>`, with `https://static.cloudflareinsights.com` in `script-src` and `connect-src https://cloudflareinsights.com` in the policy. A new page copied from an existing one already has both; keep them.
 - The name is "SRN" or "Synthetix Research Node™". Never "Synthetix" alone.
 - No buy buttons or checkout on the site. Link to the store page instead.
 
